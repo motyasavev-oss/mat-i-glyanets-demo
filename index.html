@@ -30,7 +30,14 @@
     .btn-sky { background: var(--sky); color: #fff; }
     .btn-sky:hover { background: var(--sky-d); }
     .btn-line { background: #fff; color: var(--ink); border-color: var(--line); }
-    .calc { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 12px; }
+    .calc { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .calc-photo { aspect-ratio: 16 / 9; background: #e2e8f0; }
+    .calc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .calc-body { padding: 20px; display: grid; gap: 12px; }
+    .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 44px; width: 100%; font-size: 0.88rem; }
+    @media (max-width: 860px) { .nav-links { display: none; } .hero { padding: 34px 0 42px; } .hero-grid, .grid { grid-template-columns: 1fr; gap: 20px; } section { padding: 44px 0; } .mobile-bar { display: grid; } body { padding-bottom: 72px; } }
+    @media (max-width: 520px) { .actions { flex-direction: column; } .actions .btn { width: 100%; } }
     .calc h3 { font-size: 1.08rem; }
     .calc label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
     .calc input, .calc select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-size: 0.94rem; }
@@ -70,22 +77,25 @@
           </div>
         </div>
         <div class="calc">
-          <h3>Записаться на бесплатный замер</h3>
-          <div>
-            <label for="area">Площадь комнаты (м²)</label>
-            <input id="area" type="number" min="4" max="300" value="18" />
+          <div class="calc-photo"><img src="assets/hero.jpg" alt="Матовый натяжной потолок со световыми линиями" /></div>
+          <div class="calc-body">
+            <h3>Записаться на бесплатный замер</h3>
+            <div>
+              <label for="area">Площадь комнаты (м²)</label>
+              <input id="area" type="number" min="4" max="300" value="18" />
+            </div>
+            <div>
+              <label for="type">Тип потолка</label>
+              <select id="type">
+                <option>Матовый / сатиновый классический</option>
+                <option>Глянцевый потолок</option>
+                <option>Световые линии / парящий профиль</option>
+                <option>Двухуровневый / фотопечать / 3D</option>
+              </select>
+            </div>
+            <button class="btn btn-sky" id="btn" type="button">Скопировать запрос и открыть ВК</button>
+            <div class="note" id="out">Точную цену назовём после короткого расчёта или замера.</div>
           </div>
-          <div>
-            <label for="type">Тип потолка</label>
-            <select id="type">
-              <option>Матовый / сатиновый классический</option>
-              <option>Глянцевый потолок</option>
-              <option>Световые линии / парящий профиль</option>
-              <option>Двухуровневый / фотопечать / 3D</option>
-            </select>
-          </div>
-          <button class="btn btn-sky" id="btn" type="button">Скопировать запрос и открыть ВК</button>
-          <div class="note" id="out">Точную цену назовём после короткого расчёта или замера.</div>
         </div>
       </div>
     </div>
@@ -113,7 +123,11 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>Мат &amp; Глянец — студия натяжных потолков</span><span>+7 (980) 740-68-87</span></div></footer>
+  <footer><div class="wrap"><span>Мат &amp; Глянец — студия натяжных потолков</span><span>+7 (980) 740-68-87. Иллюстративное фото на демо.</span></div></footer>
+  <div class="mobile-bar">
+    <a class="btn btn-line" href="tel:+79807406887">Позвонить</a>
+    <a class="btn btn-sky" href="https://vk.com/natyagnoipotolok76" target="_blank" rel="noopener">ВКонтакте</a>
+  </div>
   <script>
     document.getElementById('btn').addEventListener('click', async () => {
       const area = document.getElementById('area').value || '18';
