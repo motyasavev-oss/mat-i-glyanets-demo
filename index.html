@@ -52,7 +52,19 @@
     footer { padding: 28px 0; color: var(--muted); font-size: 0.86rem; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     @media (max-width: 860px) { .nav-links { display: none; } .hero-grid, .grid { grid-template-columns: 1fr; } }
+  
+  :is(a,button,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231c2331%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 font-family=%27system-ui,sans-serif%27 font-size=%2736%27 font-weight=%27700%27 fill=%27%23d4a853%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27%3EМ%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://motyasavev-oss.github.io/mat-i-glyanets-demo/">
+  <meta property="og:title" content="Мат &amp; Глянец — Натяжные потолки в Рыбинске и Ярославской области">
+  <meta property="og:description" content="Студия натяжных потолков Мат & Глянец в Рыбинске, Ярославле, Угличе и Мышкине. Световые линии, 3D-перфорация, чистый монтаж, бесплатный замер и рассрочка.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://motyasavev-oss.github.io/mat-i-glyanets-demo/">
+  <meta property="og:image" content="https://motyasavev-oss.github.io/mat-i-glyanets-demo/assets/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Мат & Глянец", "url": "https://motyasavev-oss.github.io/mat-i-glyanets-demo/", "telephone": "+7 (980) 740-68-87", "address": {"@type": "PostalAddress", "streetAddress": "Выезд: Рыбинск, Ярославль, Углич, Мышкин", "addressLocality": "Рыбинск", "addressCountry": "RU"}, "description": "Натяжные потолки, световые линии, 3D"}</script>
 </head>
 <body>
   <header>
@@ -77,7 +89,7 @@
           </div>
         </div>
         <div class="calc">
-          <div class="calc-photo"><img src="assets/hero.jpg" alt="Матовый натяжной потолок со световыми линиями" /></div>
+          <div class="calc-photo"><picture><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="Матовый натяжной потолок со световыми линиями"  width="1280" height="720" decoding="async"></picture></div>
           <div class="calc-body">
             <h3>Записаться на бесплатный замер</h3>
             <div>
